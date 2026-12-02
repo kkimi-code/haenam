@@ -23,11 +23,16 @@ header h1{margin:8px 0 0;font:900 clamp(26px,7.4vw,40px)/1.15 "Noto Sans KR",san
 header h1 em{font-style:normal;color:#ffe066;font-size:1.18em;text-shadow:0 3px 0 #1f4a27}
 header p{word-break:keep-all;margin:6px 0 0;font:18px/1.4 "Gowun Dodum",sans-serif;opacity:.92}
 .mascot{flex:none;width:clamp(150px,44vw,250px);height:auto;margin:-6px -8px -18px 0;filter:drop-shadow(0 6px 10px #0004);animation:bob 3s ease-in-out infinite}
+.prog{max-width:620px;margin:0 auto 10px}
+.pt{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:5px}.pt b{color:var(--leaf);font-size:17px}.pt span{color:var(--mute);font-weight:700}
+.bar{height:14px;border-radius:99px;background:var(--leaf2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7cbf4f,#2f6b3a);transition:width .5s ease}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .stk{display:block;width:110px;height:auto;margin:14px 0 -6px 4px;animation:pop .3s ease-out}
 .stk.big{width:150px;margin-left:auto;margin-right:auto}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.mascot{animation:none}}
-main{max-width:620px;margin:0 auto;padding:16px 14px 260px}
+main{max-width:620px;margin:0 auto;padding:16px 14px 300px}
 .b{word-break:keep-all;max-width:88%;padding:12px 16px;border-radius:18px;margin:10px 0;animation:pop .25s ease-out;white-space:pre-line}
 .bot{background:var(--card);border:1px solid var(--line);border-top-left-radius:6px}
 .bot small{display:block;color:var(--mute);font-size:16px;margin-top:4px}
@@ -80,7 +85,7 @@ input:focus,textarea:focus{outline:3px solid #8fc46f;border-color:var(--leaf)}
   <img class="mascot" src="main.webp" alt="밀짚모자 쓴 해남 배추 캐릭터" width="520" height="552">
 </header>
 <main id="chat" aria-live="polite"></main>
-<div class="dock"><div id="dock"></div></div>
+<div class="dock"><div class="prog" id="prog" hidden><div class="pt"><b id="pn"></b><span id="pm"></span></div><div class="bar"><i id="pb"></i></div></div><div id="dock"></div></div>
 <script>
 {
 /* ===== 설정 ===== */
@@ -139,7 +144,11 @@ function txt(k,ph,type,bad,clean){
 
 let cur=0,editing=false;
 const IMG={date:'wave.webp',boxes:'box.webp',name:'hug.webp',phone:'',addr:''};
-function ask(){const k=steps[cur];const [a,b]=Q[k].ask();bot(a,b,IMG[k]);Q[k].ui()}
+function prog(i){const n=steps.length,el=$('prog');if(i==null){el.hidden=true;return}el.hidden=false;
+  const done=Math.min(i,n);$('pb').style.width=(i>=n?100:Math.max(6,done/n*100))+'%';
+  $('pn').textContent=i>=n?'다 됐어요!':`${i+1} / ${n} 단계`;
+  const left=n-i;$('pm').textContent=i>=n?'전송만 누르면 끝':left===1?'마지막 질문이에요!':left===2?'거의 다 왔어요':`${left}개 남았어요`}
+function ask(){const k=steps[cur];prog(cur);const [a,b]=Q[k].ask();bot(a,b,IMG[k]);Q[k].ui()}
 function done(v){const k=steps[cur];st[k]=v;me(Q[k].show(v),cur);
   if(editing){editing=false;return review()}
   cur++;cur<steps.length?setTimeout(ask,250):setTimeout(review,250)}
@@ -151,7 +160,7 @@ function msg(){
   return `[해남 절임배추 주문 변경]\n이름: ${st.name}\n연락처: ${st.phone}\n도착일 ${st.date.getMonth()+1}월 ${st.date.getDate()}일로 변경\n`+(st.boxes?`수량 ${st.boxes}박스로 변경`:'수량은 그대로');
 }
 function smsHref(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);return `sms:${SHOP.replace(/\D/g,'')}${ios?'&':'?'}body=${encodeURIComponent(msg())}`}
-function review(){
+function review(){prog(steps.length);
   const L=mode==='new'?[['도착일',fmtD(st.date)],['수량',Q.boxes.show(st.boxes)],['금액',won(st.boxes*PRICE)],['이름',st.name],['연락처',st.phone],['주소',st.addr.filter(Boolean).join(' ')]]
     :[['이름',st.name],['연락처',st.phone],['바꿀 날짜',fmtD(st.date)],['수량',Q.boxes.show(st.boxes)]];
   stk('ok.webp',1);const s=document.createElement('div');s.className='sum';

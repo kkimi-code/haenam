@@ -5,80 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>해남 절임배추 주문</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@500;700;800&display=swap">
 <style>
-/* VOICE: 시골 어머니가 직접 받는 주문 — 친절하고 또박또박, 글씨 크게
-   IDEA: 문자 대화창 — 한 번에 하나씩 묻고 답하는 말풍선
-   PICTURE: 대화 자체가 그림. 맨 위 배추 잎 띠
-   COLOUR and TYPE: 배추 초록(#2f6b3a) 바탕 띠, 속잎 연두, 고춧가루 빨강은 경고에만 / Noto Sans KR + Gowun Dodum
+/* VOICE: 산지 직송 선물세트 — 단정하고 정중하게, 글씨 크게
+   IDEA: 한지에 찍은 낙관 — 해남 배추를 담은 선물 상자 포장지
+   PICTURE: 밀짚모자 배추 캐릭터 + 붉은 해남 도장
+   COLOUR and TYPE: 한지 미색 #f5efe2, 먹초록 #1f3524, 낙관 빨강 #a3261b / Hahmlet 제목 + Gowun Dodum 본문
    LAYOUT: 한 줄 세로 대화, 아래에 입력칸 고정 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7ef,#121a13);--ink:light-dark(#18231a,#eef3ea);--leaf:#2f6b3a;--leaf2:light-dark(#dcebcf,#24402a);--me:light-dark(#ffe98a,#5b4b10);--card:light-dark(#fff,#1b261c);--line:light-dark(#cfdcc4,#33503a);--red:#c8321e;--mute:light-dark(#5a6b5b,#a9bba9)}
+:root{color-scheme:light dark;--bg:light-dark(#f5efe2,#141d17);--ink:light-dark(#2a2a22,#efe8d6);--leaf:light-dark(#1f3524,#cfe0c4);--on:light-dark(#f5efe2,#14201a);--leaf2:light-dark(#e8dcc0,#2a3a2e);--me:light-dark(#efe1bb,#463c22);--card:light-dark(#fffdf7,#1b261f);--line:light-dark(#d8c9a6,#3d4a3d);--red:#a3261b;--mute:light-dark(#7a6a4a,#bcae8c);--gold:#b8955a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg opacity='.13'%3E%3Cpath d='M25 40c-10 0-15-6-14-15 1-7 5-12 14-17 9 5 13 10 14 17 1 9-4 15-14 15z' fill='%235fa53d'/%3E%3Cpath d='M25 40V14' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M70 82c-8 0-12-5-11-12 1-6 4-10 11-14 7 4 10 8 11 14 1 7-3 12-11 12z' fill='%237cbf4f'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:19px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-header{background:radial-gradient(circle at 85% 30%,#4f9a52 0,transparent 55%),var(--leaf);color:#fff;padding:20px max(5vw,16px) 18px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;border-bottom:6px solid #a9d97a}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--bg);color:var(--ink);padding:20px max(5vw,16px) 16px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);box-shadow:0 4px 0 -1px var(--bg),0 5px 0 -1px var(--line)}
 .ht{flex:1}
-.tag{display:inline-block;background:#ffd84a;color:#3b2c00;font:700 15px "Noto Sans KR";padding:3px 10px;border-radius:99px}
-header h1{margin:8px 0 0;font:900 clamp(26px,7.4vw,40px)/1.15 "Noto Sans KR",sans-serif;letter-spacing:-.5px;word-break:keep-all}
-header h1 em{font-style:normal;color:#ffe066;font-size:1.18em;text-shadow:0 3px 0 #1f4a27}
-header p{word-break:keep-all;margin:6px 0 0;font:18px/1.4 "Gowun Dodum",sans-serif;opacity:.92}
-.mascot{flex:none;width:clamp(150px,44vw,250px);height:auto;margin:-6px -8px -18px 0;filter:drop-shadow(0 6px 10px #0004);animation:bob 3s ease-in-out infinite}
+.tag{display:inline-flex;align-items:center;gap:10px;font:15px "Gowun Dodum";color:var(--mute);letter-spacing:1px;white-space:nowrap}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:5px;background:var(--red);color:#fff;font:800 14px/1 "Hahmlet";transform:rotate(-5deg);box-shadow:inset 0 0 0 2px #fff6,0 1px 0 #0002;letter-spacing:0}
+header h1{margin:12px 0 0;font:800 clamp(28px,8vw,42px)/1.15 "Hahmlet",serif;letter-spacing:-1px;word-break:keep-all;color:var(--leaf)}
+header h1 em{font-style:normal;color:var(--red)}
+header p{word-break:keep-all;margin:8px 0 0;font:17px/1.4 "Gowun Dodum",sans-serif;color:var(--mute)}
+.mascot{flex:none;width:clamp(150px,44vw,250px);height:auto;margin:-6px -8px -18px 0;filter:drop-shadow(0 4px 6px #5a46201f);animation:bob 3s ease-in-out infinite}
 .prog{max-width:620px;margin:0 auto 10px}
-.pt{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:5px}.pt b{color:var(--leaf);font-size:17px}.pt span{color:var(--mute);font-weight:700}
-.bar{height:14px;border-radius:99px;background:var(--leaf2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7cbf4f,#2f6b3a);transition:width .5s ease}
+.pt{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:5px}.pt b{color:var(--leaf);font:700 17px 'Hahmlet'}.pt span{color:var(--mute);font-weight:700}
+.bar{height:8px;border-radius:99px;background:var(--leaf2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--leaf));transition:width .5s ease}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .stk{display:block;width:110px;height:auto;margin:14px 0 -6px 4px;animation:pop .3s ease-out}
 .stk.big{width:150px;margin-left:auto;margin-right:auto}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.mascot{animation:none}}
 main{max-width:620px;margin:0 auto;padding:16px 14px 300px}
-.b{word-break:keep-all;max-width:88%;padding:12px 16px;border-radius:18px;margin:10px 0;animation:pop .25s ease-out;white-space:pre-line}
-.bot{background:var(--card);border:1px solid var(--line);border-top-left-radius:6px}
+.b{word-break:keep-all;max-width:88%;padding:12px 16px;border-radius:8px;margin:10px 0;animation:pop .25s ease-out;white-space:pre-line}
+.bot{background:var(--card);border:1px solid var(--line);border-top-left-radius:2px}
 .bot small{display:block;color:var(--mute);font-size:16px;margin-top:4px}
-.me{background:var(--me);margin-left:auto;border-top-right-radius:6px;font-weight:700;text-align:right}
-.me button{all:unset;display:block;font:500 15px "Noto Sans KR";color:var(--mute);text-decoration:underline;margin-top:2px;cursor:pointer}
+.me{background:var(--me);margin-left:auto;border-top-right-radius:2px;font-weight:700;text-align:right;color:#3a3018}
+:root[data-theme=dark] .me{color:var(--ink)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .me{color:var(--ink)}}
+.me button{all:unset;display:block;font:500 15px "Gowun Dodum";color:var(--mute);text-decoration:underline;margin-top:2px;cursor:pointer}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.b{animation:none}}
-.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px #0002}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px #0002}
 .dock>div{max-width:620px;margin:0 auto}
-input,textarea{width:100%;font:500 20px "Noto Sans KR";padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-input:focus,textarea:focus{outline:3px solid #8fc46f;border-color:var(--leaf)}
-.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--leaf);color:#fff;font:700 21px "Noto Sans KR";margin-top:10px;cursor:pointer;text-align:center;text-decoration:none;line-height:56px}
+input,textarea{width:100%;font:500 20px "Gowun Dodum";padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--leaf)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:6px;background:var(--leaf);color:var(--on);font:700 21px "Hahmlet";letter-spacing:1px;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none;line-height:56px}
 .btn.sub{background:var(--leaf2);color:var(--ink)}
-.btn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 0}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-height:calc(3*58px + 30px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-.cal .wd{position:sticky;top:0;background:var(--card);text-align:center;font:700 16px "Noto Sans KR";padding:2px 0 4px;z-index:1}
-.day{height:52px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 20px/1 "Noto Sans KR";cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal .wd{position:sticky;top:0;background:var(--card);text-align:center;font:700 16px "Gowun Dodum";padding:2px 0 4px;z-index:1}
+.day{height:52px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 20px/1 "Hahmlet";cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .day:disabled{opacity:.35;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 8px);cursor:not-allowed}
-.day small{font:700 12px/1 "Noto Sans KR";color:var(--leaf);margin-bottom:2px}
-.day:active,.day:focus-visible{background:var(--leaf);color:#fff;outline:none}
-.sun{color:var(--red)!important}.sat{color:#2c5fb8!important}
+.day small{font:700 12px/1 "Gowun Dodum";color:var(--leaf);margin-bottom:2px}
+.day:active,.day:focus-visible{background:var(--leaf);color:var(--on);outline:none}
+.sun{color:var(--red)!important}.sat{color:#2f5a8a!important}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x mandatory}
-.chip{flex:none;scroll-snap-align:start;min-width:74px;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:700 18px/1.2 "Noto Sans KR";cursor:pointer;padding:6px 8px}
+.chip{flex:none;scroll-snap-align:start;min-width:74px;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:700 18px/1.2 "Gowun Dodum";cursor:pointer;padding:6px 8px}
 .chip small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
 .chip.on{background:var(--leaf);border-color:var(--leaf);color:#fff}.chip.on small{color:#fff}
 .chip.sat small,.chip.sun small{color:var(--red)}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:64px;height:64px;border-radius:50%;border:0;background:var(--leaf2);color:var(--ink);font:900 32px "Noto Sans KR";cursor:pointer}
-.qty b{flex:1;text-align:center;font:900 40px "Noto Sans KR"}
+.qty button{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--leaf2);color:var(--ink);font:900 32px "Gowun Dodum";cursor:pointer}
+.qty b{flex:1;text-align:center;font:800 40px "Hahmlet";color:var(--leaf)}
 .hint{font-size:16px;color:var(--mute);margin:6px 2px 0}
 .err{color:var(--red);font-weight:700;font-size:17px;margin:6px 2px 0;min-height:1em}
-.sum{background:var(--card);border:2px solid var(--leaf);border-radius:16px;padding:14px 16px;margin:12px 0}
+.sum{background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}
 .sum dl{display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;margin:0}
 .sum dt{color:var(--mute)}.sum dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.warn{background:#fff1ee;color:#7a1608;border:3px solid var(--red);border-radius:16px;padding:14px 16px;font-weight:700;margin:12px 0}
+.warn{background:#fbeee9;color:#7a1608;border:2px solid var(--red);border-radius:6px;padding:14px 16px;font-weight:700;margin:12px 0}
 :root[data-theme=dark] .warn{background:#3a1611;color:#ffd9d2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .warn{background:#3a1611;color:#ffd9d2}}
-.warn big{display:block;font-size:24px;margin-bottom:4px}
+.warn big{display:block;font:800 23px 'Hahmlet';margin-bottom:4px}
 .copy{font-size:16px;color:var(--mute);margin-top:8px}
 </style>
 </head>
 <body>
 <header>
   <div class="ht">
-    <span class="tag">전라남도 땅끝</span>
+    <span class="tag"><span class="seal">해남</span>땅끝 산지 직송</span>
     <h1><em>해남</em><br>절임배추 주문</h1>
     <p>물어보는 대로 하나씩 답해 주세요</p>
   </div>

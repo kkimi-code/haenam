@@ -54,6 +54,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--leaf
 .cal .wd{position:sticky;top:0;background:var(--card);text-align:center;font:700 16px "Gowun Dodum";padding:2px 0 4px;z-index:1}
 .day{height:52px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 20px/1 "Hahmlet";cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .day:disabled{opacity:.35;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 8px);cursor:not-allowed}
+.day small.fx{margin:2px 0 0;color:var(--red);font-size:11px}
 .day small{font:700 12px/1 "Gowun Dodum";color:var(--leaf);margin-bottom:2px}
 .day:active,.day:focus-visible{background:var(--leaf);color:var(--on);outline:none}
 .sun{color:var(--red)!important}.sat{color:#2f5a8a!important}
@@ -96,6 +97,9 @@ const PRICE=40000;               // 20kg 1박스 가격
 const DAYS=60;                   // 고를 수 있는 날짜 수 (내일부터)
 
 const $=id=>document.getElementById(id);
+let CLOSED=new Set();
+try{fetch('closed.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a))CLOSED=new Set(a)}).catch(()=>{})}catch(e){}
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const chat=$('chat'),dock=$('dock');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD='일월화수목금토';
@@ -118,8 +122,8 @@ const Q={
     ui(){const t=new Date();t.setHours(0,0,0,0);const f=new Date(t);f.setDate(t.getDate()+1);
       let h=WD.split('').map((w,k)=>`<span class="wd ${k===0?'sun':k===6?'sat':''}">${w}</span>`).join('')+'<span></span>'.repeat(f.getDay());
       for(let i=1;i<=DAYS;i++){const d=new Date(t);d.setDate(t.getDate()+i);const first=i===1||d.getDate()===1;
-        const off=d.getDay()===0;h+=`<button class="day ${d.getDay()===6?'sat':off?'sun':''}" ${off?'disabled':`data-d="${d.getTime()}"`} aria-label="${fmtD(d)}${off?' 택배 없음':''}">${first?`<small>${d.getMonth()+1}월</small>`:''}${d.getDate()}</button>`}
-      dock.innerHTML=`<div class="cal" id="dc">${h}</div><p class="hint">일요일은 택배가 안 가서 고를 수 없어요 · 아래로 밀면 날짜가 더 있어요</p>`;
+        const sun=d.getDay()===0,full=CLOSED.has(isoD(d)),off=sun||full;h+=`<button class="day ${d.getDay()===6?'sat':sun?'sun':''}${full?' full':''}" ${off?'disabled':`data-d="${d.getTime()}"`} aria-label="${fmtD(d)}${sun?' 택배 없음':full?' 마감':''}">${first?`<small>${d.getMonth()+1}월</small>`:''}${d.getDate()}${full?'<small class="fx">마감</small>':''}</button>`}
+      dock.innerHTML=`<div class="cal" id="dc">${h}</div><p class="hint">일요일과 마감된 날은 고를 수 없어요 · 아래로 밀면 날짜가 더 있어요</p>`;
       $('dc').onclick=e=>{const c=e.target.closest('[data-d]');if(c)done(new Date(+c.dataset.d))}},
     show:v=>fmtD(v)},
   boxes:{ask:()=>mode==='new'?['몇 박스 주문하시나요?','20kg 1박스에 7포기입니다.']:['수량도 바꾸시나요?','안 바꾸시면 [수량 그대로]를 눌러 주세요.'],
